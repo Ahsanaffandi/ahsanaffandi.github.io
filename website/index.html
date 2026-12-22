@@ -36,7 +36,7 @@
       <a href="infrastructure-projects.html">Infrastructure Projects</a>
       <a href="ai-automations.html">AI Automations</a>
     </nav>
-    <a class="btn btn-primary" href="mailto:ahsanaffandi101@gmail.com">Contact</a>
+    <a class="btn btn-primary" href="index.html#contact">Contact</a>
   </div>
 </header>
 
@@ -51,7 +51,7 @@
         <p class="lead">Mechanical engineer with 4+ years delivering utility, infrastructure and architectural projects across Canada. Lately I also build AI agents that take the repetitive work out of engineering design.</p>
         <div class="peo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></svg><span>Pursuing my <b>P.Eng.</b> with Professional Engineers Ontario (PEO)</span></div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:ahsanaffandi101@gmail.com">
+          <a class="btn btn-primary" href="#contact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             Email me</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahsanaffandi" rel="noopener">LinkedIn</a>
@@ -151,11 +151,46 @@
       <div class="eyebrow">Contact</div>
       <h2>Let's connect</h2>
       <p>If you would like to connect, please reach out by sending me an email here.</p>
-      <a class="btn btn-primary" href="mailto:ahsanaffandi101@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Send me an email</a>
-      <div class="sub"><a href="mailto:ahsanaffandi101@gmail.com">ahsanaffandi101@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/ahsanaffandi">LinkedIn</a></div>
+      <a href="mailto:ahsanaffandi101@gmail.com" style="display:block;font-family:var(--display);font-size:26px;font-weight:600;color:#fff;text-decoration:none;margin:0 0 26px;word-break:break-all">ahsanaffandi101@gmail.com</a>
+      <div class="hero-actions" style="justify-content:center">
+        <button type="button" class="btn btn-primary" id="copy-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>Copy email address</span></button>
+        <a class="btn btn-light" style="padding:16px 26px;font-size:17px" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahsanaffandi101@gmail.com" target="_blank" rel="noopener">Write in Gmail</a>
+        <a class="btn btn-light" style="padding:16px 26px;font-size:17px" href="mailto:ahsanaffandi101@gmail.com">Open my email app</a>
+      </div>
+      <div class="sub">or find me on <a href="https://www.linkedin.com/in/ahsanaffandi" rel="noopener">LinkedIn</a></div>
     </div>
+    <script>
+    // Copies the email address when the "Copy email address" button is clicked.
+    (function () {
+      var button = document.getElementById('copy-email');
+      if (!button) return;
+      var address = 'ahsanaffandi101@gmail.com';
+      var label = button.querySelector('span');
+      function done() {
+        label.textContent = 'Copied to clipboard';
+        setTimeout(function () { label.textContent = 'Copy email address'; }, 2500);
+      }
+      function fallback() {
+        var box = document.createElement('textarea');
+        box.value = address;
+        box.style.position = 'fixed';
+        box.style.opacity = '0';
+        document.body.appendChild(box);
+        box.select();
+        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        document.body.removeChild(box);
+      }
+      button.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(address).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })();
+    </script>
   </div>
 </section>
 </main>
