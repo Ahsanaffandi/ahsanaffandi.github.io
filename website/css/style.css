@@ -460,3 +460,29 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-heig
   .program.flip .stat-panel { order: 2; }
   .flowpic text.cap { font-size: 27px; }
 }
+
+/* ---------- smooth change between tabs ----------
+   When a visitor clicks another tab, the old page fades out and the new
+   page fades in and rises slightly, while the header stays in place.
+   To switch this off, delete this whole block. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: tab-out .28s ease both; }
+::view-transition-new(root) { animation: tab-in .42s ease both; }
+::view-transition-group(site-header) { animation-duration: .3s; }
+
+@keyframes tab-out { to { opacity: 0; } }
+@keyframes tab-in { from { opacity: 0; } }
+@keyframes page-rise { from { opacity: 0; transform: translateY(16px); } }
+
+main { animation: page-rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+@media (min-width: 981px) {
+  .site-header { view-transition-name: site-header; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  main { animation: none; }
+  html { scroll-behavior: auto; }
+}
