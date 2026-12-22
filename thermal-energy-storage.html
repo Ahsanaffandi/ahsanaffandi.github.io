@@ -8,7 +8,7 @@
 <!-- Keeps this page out of Google and other search engines. Remove this line if you ever want the site to be searchable. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f1a2b">
+<meta name="theme-color" content="#343d1c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thermal Energy Storage System | Ahsan Affandi">
 <meta property="og:description" content="Capstone project: design and development of a hybrid thermal energy storage system for a solar thermal power generation unit.">
@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- Runs the animations (tab changes and the slide-in while scrolling). -->
+<script src="js/site.js"></script>
 </head>
 <body>
 
@@ -24,6 +26,7 @@
   - Change the words between the tags, and leave the tags themselves (the parts in < >) alone.
   - Each part of the page starts with a "SECTION" note like the ones below, so you can find it quickly.
   - To swap a picture, put the new picture in the "assets" folder using the same file name.
+  - A tag that contains data-reveal slides into view while scrolling. Keep that word when you copy a block.
   - Full instructions are in README.md.
 -->
 
@@ -32,9 +35,9 @@
     <a class="brand" href="index.html"><span class="mark">AA</span>Ahsan Affandi</a>
     <nav class="tabs" aria-label="Main">
       <a href="index.html">About</a>
-      <a class="active" href="thermal-energy-storage.html">Thermal Energy Storage</a>
       <a href="infrastructure-projects.html">Infrastructure Projects</a>
       <a href="ai-automations.html">AI Automations</a>
+      <a class="active" href="thermal-energy-storage.html">Thermal Energy Storage</a>
     </nav>
     <a class="btn btn-primary" href="index.html#contact">Contact</a>
   </div>
@@ -58,18 +61,18 @@
   </div>
 </section>
 
-<!-- ===================== SECTION: Next and previous page links ===================== -->
+<!-- ===================== SECTION: The challenge and our solution ===================== -->
 <section class="section">
   <div class="wrap">
     <div class="split">
-      <div class="card">
+      <div class="card" data-reveal="left">
         <span class="kicker">The challenge</span>
         <h3>Solar energy is not available on demand</h3>
         <p>Solar radiation rises and falls through the day, while electricity demand peaks in the evening. Without storage, a solar thermal plant can only generate while the sun is shining.</p>
       </div>
-      <div class="card">
+      <div class="card" data-reveal="right">
         <span class="kicker">Our solution</span>
-        <h3>A hybrid sensible-heat storage unit</h3>
+        <h3>A hybrid sensible&#8209;heat storage unit</h3>
         <p>A heat transfer fluid carries heat from the solar receiver into a tank that stores it in two mediums, molten salt and a rock bed, then releases it to the power cycle when it is needed.</p>
       </div>
     </div>
@@ -79,19 +82,19 @@
 <!-- ===================== SECTION: How it works ===================== -->
 <section class="section alt">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="eyebrow">How it works</div>
       <h2>Three layers, each with a job</h2>
     </div>
     <div class="layers">
-      <figure>
+      <figure data-reveal="left">
         <div class="frame"><img src="assets/tess-labelled.jpg" alt="Labelled CAD model showing the rock bed tank, molten salt tank, insulation layer and piping"></div>
         <figcaption>Labelled CAD model of the unit: hot fluid arrives from the solar receiver, cold fluid returns to it.</figcaption>
       </figure>
       <div>
-        <div class="layer"><span class="sw" style="background:#2f3fb0"></span><div><h3>Molten salt core</h3><p>Finned heat pipes run through the innermost tank, where salt with high thermal conductivity absorbs heat quickly.</p></div></div>
-        <div class="layer"><span class="sw" style="background:#9aa3ad"></span><div><h3>Rock bed layer</h3><p>Limestone rock surrounds the core. It is low cost and releases heat slowly, which stretches the storage time.</p></div></div>
-        <div class="layer"><span class="sw" style="background:#d9a6e6"></span><div><h3>Insulated steel enclosure</h3><p>An outer insulation layer and steel casing keep heat losses to a minimum.</p></div></div>
+        <div class="layer" data-reveal="right"><span class="sw" style="background:#2f3fb0"></span><div><h3>Molten salt core</h3><p>Finned heat pipes run through the innermost tank, where salt with high thermal conductivity absorbs heat quickly.</p></div></div>
+        <div class="layer" data-reveal="right"><span class="sw" style="background:#9aa3ad"></span><div><h3>Rock bed layer</h3><p>Limestone rock surrounds the core. It is low cost and releases heat slowly, which stretches the storage time.</p></div></div>
+        <div class="layer" data-reveal="right"><span class="sw" style="background:#d9a6e6"></span><div><h3>Insulated steel enclosure</h3><p>An outer insulation layer and steel casing keep heat losses to a minimum.</p></div></div>
       </div>
     </div>
   </div>
@@ -100,24 +103,24 @@
 <!-- ===================== SECTION: Design process ===================== -->
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="eyebrow">Design process</div>
       <h2>From six concepts to one design</h2>
       <p>We compared six storage concepts against ten weighted criteria, then developed the winning hybrid design in full 3D.</p>
     </div>
     <div class="steps">
-      <div class="step"><b>Research</b><span>Reviewed existing storage technologies</span></div>
-      <div class="step"><b>Requirements</b><span>Customer and engineering needs</span></div>
-      <div class="step"><b>Six concepts</b><span>Sketched and compared options</span></div>
-      <div class="step"><b>Selection</b><span>Pugh matrix picked the hybrid</span></div>
-      <div class="step"><b>3D design</b><span>Full model and drawings in NX</span></div>
-      <div class="step"><b>Prototype</b><span>Built, wired and tested</span></div>
+      <div class="step" data-reveal><b>Research</b><span>Reviewed existing storage technologies</span></div>
+      <div class="step" data-reveal><b>Requirements</b><span>Customer and engineering needs</span></div>
+      <div class="step" data-reveal><b>Six concepts</b><span>Sketched and compared options</span></div>
+      <div class="step" data-reveal><b>Selection</b><span>Pugh matrix picked the hybrid</span></div>
+      <div class="step" data-reveal><b>3D design</b><span>Full model and drawings in NX</span></div>
+      <div class="step" data-reveal><b>Prototype</b><span>Built, wired and tested</span></div>
     </div>
     <div class="gallery">
-      <figure><div class="frame"><img src="assets/tess-sketch.jpg" alt="Hand sketch of the hybrid molten salt and rock concept"></div><figcaption>Concept sketch of the hybrid design</figcaption></figure>
-      <figure><div class="frame"><img src="assets/tess-cad-salt.jpg" alt="CAD render showing molten salt around the heat pipes"></div><figcaption>Molten salt around the heat pipes</figcaption></figure>
-      <figure><div class="frame"><img src="assets/tess-cad-pipes.jpg" alt="CAD render showing steel enclosures, fins and heat pipes"></div><figcaption>Steel enclosures, fins and heat pipes</figcaption></figure>
-      <figure><div class="frame"><img src="assets/tess-cad-exploded.jpg" alt="Exploded CAD view of the full assembly"></div><figcaption>Exploded view of the assembly</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-sketch.jpg" alt="Hand sketch of the hybrid molten salt and rock concept"></div><figcaption>Concept sketch of the hybrid design</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-cad-salt.jpg" alt="CAD render showing molten salt around the heat pipes"></div><figcaption>Molten salt around the heat pipes</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-cad-pipes.jpg" alt="CAD render showing steel enclosures, fins and heat pipes"></div><figcaption>Steel enclosures, fins and heat pipes</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-cad-exploded.jpg" alt="Exploded CAD view of the full assembly"></div><figcaption>Exploded view of the assembly</figcaption></figure>
     </div>
   </div>
 </section>
@@ -125,21 +128,21 @@
 <!-- ===================== SECTION: Prototype and testing ===================== -->
 <section class="section alt">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="eyebrow">Prototype and testing</div>
       <h2>A working proof of concept</h2>
       <p>We welded a steel enclosure, ran copper piping through the storage mediums, and wired sensors to live displays. Hot water was circulated through the unit for an hour to charge it.</p>
     </div>
     <div class="gallery three">
-      <figure><div class="frame"><img src="assets/tess-salt.jpg" alt="Copper pipes surrounded by the salt storage medium"></div><figcaption>Copper pipes inside the storage medium</figcaption></figure>
-      <figure><div class="frame"><img src="assets/tess-lcd.jpg" alt="Eight LCD displays showing live temperatures and flow rates"></div><figcaption>Live temperature and flow rate displays</figcaption></figure>
-      <figure><div class="frame"><img src="assets/tess-running.jpg" alt="Prototype running during the charging test"></div><figcaption>The prototype during its charging test</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-salt.jpg" alt="Copper pipes surrounded by the salt storage medium"></div><figcaption>Copper pipes inside the storage medium</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-lcd.jpg" alt="Eight LCD displays showing live temperatures and flow rates"></div><figcaption>Live temperature and flow rate displays</figcaption></figure>
+      <figure data-reveal><div class="frame"><img src="assets/tess-running.jpg" alt="Prototype running during the charging test"></div><figcaption>The prototype during its charging test</figcaption></figure>
     </div>
     <div class="results">
-      <div class="result"><b>0.268 <small>kWh</small></b><span>Thermal energy stored in a one-hour charging cycle</span></div>
-      <div class="result"><b>21.47<small>%</small></b><span>Efficiency achieved with the resources available</span></div>
-      <div class="result"><b>8</b><span>LCD displays showing temperatures and flow rates</span></div>
-      <div class="result"><b>2 <small>sec</small></b><span>Interval between sensor readings during tests</span></div>
+      <div class="result" data-reveal><b>0.268 <small>kWh</small></b><span>Thermal energy stored in a one&#8209;hour charging cycle</span></div>
+      <div class="result" data-reveal><b>21.47<small>%</small></b><span>Efficiency achieved with the resources available</span></div>
+      <div class="result" data-reveal><b>8</b><span>LCD displays showing temperatures and flow rates</span></div>
+      <div class="result" data-reveal><b>2 <small>sec</small></b><span>Interval between sensor readings during tests</span></div>
     </div>
   </div>
 </section>
@@ -147,15 +150,15 @@
 <!-- ===================== SECTION: Tools and methods ===================== -->
 <section class="section tight">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:22px">
+    <div class="section-head" data-reveal style="margin-bottom:22px">
       <div class="eyebrow">Tools and methods</div>
     </div>
-    <div class="chips">
+    <div class="chips" data-reveal>
       <span class="chip accent">Siemens NX 12</span><span class="chip">Heat transfer analysis</span><span class="chip">House of Quality</span><span class="chip">Pugh matrix</span><span class="chip">FMEA</span><span class="chip">Bill of materials</span><span class="chip">Arduino data acquisition</span><span class="chip">Welding and fabrication</span><span class="chip">Test planning</span>
     </div>
     <div class="next" style="margin-top:56px">
-      <a class="card" href="index.html"><small>← Previous</small><b>About</b></a>
-      <a class="card right" href="infrastructure-projects.html"><small>Next →</small><b>Infrastructure Projects</b></a>
+      <a class="card" data-reveal="left" href="ai-automations.html"><small>← Previous</small><b>AI Automations</b></a>
+      <a class="card right" data-reveal="right" href="index.html#contact"><small>Get in touch →</small><b>Contact me</b></a>
     </div>
   </div>
 </section>

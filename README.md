@@ -4,12 +4,13 @@ This folder is the whole website. Nothing else is needed to run it.
 
 | File | What it is |
 |---|---|
-| `index.html` | About page (the home page) |
-| `thermal-energy-storage.html` | Thermal Energy Storage tab |
-| `infrastructure-projects.html` | Infrastructure Projects tab |
-| `ai-automations.html` | AI Automations tab |
+| `index.html` | About page (the home page), first tab |
+| `infrastructure-projects.html` | Infrastructure Projects, second tab |
+| `ai-automations.html` | AI Automations, third tab |
+| `thermal-energy-storage.html` | Thermal Energy Storage, fourth tab |
 | `assets` folder | Every picture used on the site |
-| `css/style.css` | Colours, fonts and layout |
+| `css/style.css` | Colours, fonts, layout and the look of the animations |
+| `js/site.js` | Runs the animations (tab changes and the slide-in while scrolling) |
 | `favicon.svg` | The small "AA" icon shown in the browser tab |
 
 To preview the site on your computer, double-click `index.html`.
@@ -33,7 +34,7 @@ Upload only what is inside this `website` folder. Do not upload the other files 
 
 ### The easy way: ask Claude
 
-Open the `portfolio` folder in VS Code, and tell Claude what you want changed (for example, "add a new project to the Infrastructure page" or "update my job title"). Then upload the changed files to GitHub the same way as step 6 above: in your repository click **Add file**, then **Upload files**, drag the changed files in, and click **Commit changes**. Files with the same name are replaced.
+Open the `portfolio` folder in VS Code, and tell Claude what you want changed (for example, "add a new project to the Infrastructure page" or "update my job title"). Then upload to GitHub the same way as step 6 above: open this `website` folder, select everything inside it (Ctrl+A), and on your repository's main page click **Add file**, then **Upload files**, drag it all in, and click **Commit changes**. Files with the same name are replaced, so uploading everything is always safe.
 
 ### Changing words yourself, on GitHub
 
@@ -49,6 +50,17 @@ Open the `portfolio` folder in VS Code, and tell Claude what you want changed (f
 2. In your repository, open the `assets` folder, click **Add file**, then **Upload files**, drag the picture in, and click **Commit changes**.
 
 If the old version still shows after a few minutes, press Ctrl+F5 to force your browser to reload.
+
+### Changing the colours
+
+The colours are listed once, at the very top of `css/style.css`, under the note `THEME COLOURS`. Changing a value there changes it across the whole site. `--olive` is the dark green of the banners and footer and `--accent` is the gold.
+
+### Changing or removing the animations
+
+- The speed and distance of every animation is set at the end of `css/style.css`, under the note `MOTION`. Times are in seconds, so `.9s` is 0.9 seconds.
+- In the pages, any tag that contains `data-reveal` slides into view while scrolling: from below by default, or from the side with `data-reveal="left"` or `data-reveal="right"`. Keep that word when you copy a block, or delete it from a tag to make that part stay still.
+- To remove all animation, delete the `MOTION` part of `css/style.css` and the file `js/site.js`. The pages work the same without them.
+- Layout changes that apply only to phones are in `css/style.css` under the note `PHONES`.
 
 ## Keeping it out of Google
 

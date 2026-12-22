@@ -8,7 +8,7 @@
 <!-- Keeps this page out of Google and other search engines. Remove this line if you ever want the site to be searchable. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f1a2b">
+<meta name="theme-color" content="#343d1c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Automations | Ahsan Affandi">
 <meta property="og:description" content="AI processes Ahsan Affandi helped build: days of repetitive design work, done in minutes.">
@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- Runs the animations (tab changes and the slide-in while scrolling). -->
+<script src="js/site.js"></script>
 </head>
 <body>
 
@@ -24,6 +26,7 @@
   - Change the words between the tags, and leave the tags themselves (the parts in < >) alone.
   - Each part of the page starts with a "SECTION" note like the ones below, so you can find it quickly.
   - To swap a picture, put the new picture in the "assets" folder using the same file name.
+  - A tag that contains data-reveal slides into view while scrolling. Keep that word when you copy a block.
   - Full instructions are in README.md.
 -->
 
@@ -32,9 +35,9 @@
     <a class="brand" href="index.html"><span class="mark">AA</span>Ahsan Affandi</a>
     <nav class="tabs" aria-label="Main">
       <a href="index.html">About</a>
-      <a href="thermal-energy-storage.html">Thermal Energy Storage</a>
       <a href="infrastructure-projects.html">Infrastructure Projects</a>
       <a class="active" href="ai-automations.html">AI Automations</a>
+      <a href="thermal-energy-storage.html">Thermal Energy Storage</a>
     </nav>
     <a class="btn btn-primary" href="index.html#contact">Contact</a>
   </div>
@@ -72,7 +75,7 @@
 <!-- ===================== SECTION: The tools ===================== -->
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="eyebrow">The tools</div>
       <h2>Six tools, each taking over a repetitive task</h2>
       <p>The pictures are simplified sketches of the idea behind each tool.</p>
@@ -80,7 +83,7 @@
     <div class="tools">
 
       <!-- TOOL: Dimensions AI -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a drawing with dimensions added between lines">
             <line class="lt" x1="20" y1="46" x2="300" y2="46"/>
@@ -97,7 +100,7 @@
       </div>
 
       <!-- TOOL: Arbs AI -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a route with numbered markers and a notes sheet">
             <path class="lt" d="M20 176 300 136M20 112 300 72"/>
@@ -117,7 +120,7 @@
       </div>
 
       <!-- TOOL: Paper Space AI -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a drawing sheet with views and a title block">
             <rect class="pf" x="36" y="22" width="248" height="156" rx="4"/>
@@ -135,7 +138,7 @@
       </div>
 
       <!-- TOOL: HLD Count AI -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a simple network diagram with its items counted">
             <path class="ln" d="M26 100H150M56 100V62M90 100V62M124 100V62M56 100V138M90 100V138M124 100V138"/>
@@ -150,11 +153,11 @@
             <text x="198" y="140">TOTAL</text><text class="big ot" x="284" y="141" text-anchor="end">9</text>
           </svg>
         </div>
-        <div class="body"><h3>HLD Count AI</h3><p>Produces the counts from the high-level design.</p></div>
+        <div class="body"><h3>HLD Count AI</h3><p>Produces the counts from the high&#8209;level design.</p></div>
       </div>
 
       <!-- TOOL: Quality Control AI -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a drawing with one issue circled for review and the rest checked">
             <rect class="pf" x="40" y="22" width="240" height="156" rx="4"/>
@@ -171,7 +174,7 @@
       </div>
 
       <!-- TOOL: AI Process Tracker -->
-      <div class="card tcard">
+      <div class="card tcard" data-reveal>
         <div class="illus">
           <svg viewBox="0 0 320 200" role="img" aria-label="Sketch of a task list with completed and pending items">
             <rect class="pfl" x="56" y="20" width="208" height="160" rx="10"/>
@@ -193,7 +196,7 @@
 <section class="section alt">
   <div class="wrap">
     <div class="program">
-      <div>
+      <div data-reveal="left">
         <div class="eyebrow">AI processes · Program 01</div>
         <h2>Underground Telecommunications</h2>
         <p>AI automation for the drafting, quality checks and construction documentation behind underground fibre builds. Finished drawings and paperwork come back in minutes instead of days.</p>
@@ -201,7 +204,7 @@
           <span class="chip accent">Dimensions AI</span><span class="chip accent">Arbs AI</span><span class="chip accent">Paper Space AI</span><span class="chip accent">HLD Count AI</span><span class="chip accent">Quality Control AI</span>
         </div>
       </div>
-      <div class="stat-panel">
+      <div class="stat-panel" data-reveal="right">
         <div class="s"><b>~2 <small>seconds</small></b><span>per permit page for work that used to be typed out by hand, across 364 pages</span></div>
         <div class="s"><b>0 <small>errors</small></b><span>across 322 sheet markers placed automatically on large drawing sets</span></div>
         <div class="s"><b>68,976 <em>→</em> 64</b><span>possible drawing issues narrowed down to the real ones worth a designer's time</span></div>
@@ -214,13 +217,13 @@
 <section class="section">
   <div class="wrap">
     <div class="program flip">
-      <div class="stat-panel grid2">
+      <div class="stat-panel grid2" data-reveal="left">
         <div class="s"><b>46 <small>min</small></b><span>to enter 174 poles, instead of 20 to 23 hours by hand</span></div>
         <div class="s"><b>508</b><span>inspection photos attached to the right records</span></div>
         <div class="s"><b>188 <small>of 188</small></b><span>saved records read back and confirmed correct</span></div>
         <div class="s"><b>82<small>%</small></b><span>of log entries needed no human input</span></div>
       </div>
-      <div>
+      <div data-reveal="right">
         <div class="eyebrow">AI processes · Program 02</div>
         <h2>Streetlighting</h2>
         <p>Field crews record streetlight and pole inspections on paper. The AI processes turn a day of those notes and photos into completed records in the municipality's asset system, a job that used to be typed in pole by pole.</p>
@@ -232,7 +235,7 @@
       </div>
     </div>
 
-    <div class="card flowpic">
+    <div class="card flowpic" data-reveal>
       <svg viewBox="0 0 960 230" role="img" aria-label="Sketch: handwritten field notes and photos go through the AI processes and come out as verified records">
         <!-- field notes -->
         <rect class="pf" x="96" y="34" width="112" height="138" rx="9"/>
@@ -257,6 +260,8 @@
         <g transform="translate(886 42)"><circle class="grf" r="16"/><path class="ck" d="M-7 0-2 5.500 7.500-5.500" style="stroke-width:3"/></g>
         <text class="cap" x="801" y="212" text-anchor="middle">Verified records</text>
       </svg>
+      <!-- The same three labels again, shown only on phones where the ones inside the picture are too small. -->
+      <div class="flow-caps" aria-hidden="true"><span>Field notes and photos</span><span>AI processes</span><span>Verified records</span></div>
     </div>
   </div>
 </section>
@@ -264,18 +269,18 @@
 <!-- ===================== SECTION: How I approach automation ===================== -->
 <section class="section alt">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="eyebrow">How I approach automation</div>
       <h2>Faster, without giving up control</h2>
     </div>
     <div class="benefits">
-      <div class="benefit"><h3>People stay in charge</h3><p>The tools do the repetitive part. Engineers review the result and make the decisions.</p></div>
-      <div class="benefit"><h3>One standard, every time</h3><p>The same rules are applied to every drawing, whoever is working on it.</p></div>
-      <div class="benefit"><h3>Fits the daily workflow</h3><p>Everything runs inside the software the team already uses, so there is nothing new to learn.</p></div>
+      <div class="benefit" data-reveal><h3>People stay in charge</h3><p>The tools do the repetitive part. Engineers review the result and make the decisions.</p></div>
+      <div class="benefit" data-reveal><h3>One standard, every time</h3><p>The same rules are applied to every drawing, whoever is working on it.</p></div>
+      <div class="benefit" data-reveal><h3>Fits the daily workflow</h3><p>Everything runs inside the software the team already uses, so there is nothing new to learn.</p></div>
     </div>
     <div class="next" style="margin-top:48px">
-      <a class="card" href="infrastructure-projects.html"><small>← Previous</small><b>Infrastructure Projects</b></a>
-      <a class="card right" href="index.html#contact"><small>Get in touch →</small><b>Contact me</b></a>
+      <a class="card" data-reveal="left" href="infrastructure-projects.html"><small>← Previous</small><b>Infrastructure Projects</b></a>
+      <a class="card right" data-reveal="right" href="thermal-energy-storage.html"><small>Next →</small><b>Thermal Energy Storage</b></a>
     </div>
   </div>
 </section>
