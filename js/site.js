@@ -5,6 +5,8 @@
      earlier tab, so the page can slide in from the matching side.
   2. Scrolling: anything in the pages marked with data-reveal starts hidden
      and slides into view when it is scrolled onto the screen.
+  3. Counting: a number marked with data-count-to counts up from 1 while the
+     bar beneath it fills (the comparison box on the AI Automations page).
 
   The look of both (speed, distance) is set at the bottom of css/style.css.
   If this file is missing or fails to load, the pages still work: everything
@@ -126,9 +128,95 @@
     atBottom();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startReveal);
-  } else {
+  /* ---------- 3. numbers that count up while their bar fills ---------- */
+
+  function startCounters() {
+    var rows = document.querySelectorAll('.bar-row');
+    var counters = [];
+    for (var i = 0; i < rows.length; i++) {
+      var number = rows[i].querySelector('[data-count-to]');
+      var fill = rows[i].querySelector('.bar i');
+      if (!number) { continue; }
+      counters.push({
+        number: number,
+        fill: fill,
+        to: Number(number.getAttribute('data-count-to')),
+        time: Number(number.getAttribute('data-count-seconds')) * 1000,
+        unit: number.getAttribute('data-count-unit') || '',
+        rangeFrom: Number(number.getAttribute('data-count-range-from')) || 0,
+        finalText: number.textContent,
+        finalWidth: fill ? parseFloat(fill.style.width) || 100 : 0
+      });
+    }
+    if (!counters.length) { return; }
+    // Visitors who asked their device for less motion simply see the finished numbers.
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+
+    // "7 hours", and once past the start of the range, "20 to 22 hours".
+    function wording(counter, value) {
+      var unit = counter.unit ? ' ' + counter.unit + (value === 1 ? '' : 's') : '';
+      if (counter.rangeFrom && value > counter.rangeFrom) { return counter.rangeFrom + ' to ' + value + unit; }
+      return value + unit;
+    }
+
+    function draw(counter, progress) {
+      if (progress >= 1) {
+        counter.number.textContent = counter.finalText;
+        if (counter.fill) { counter.fill.style.width = counter.finalWidth + '%'; }
+        return;
+      }
+      var value = 1 + Math.floor((counter.to - 1) * progress);
+      counter.number.textContent = wording(counter, value);
+      if (counter.fill) { counter.fill.style.width = (counter.finalWidth * progress) + '%'; }
+    }
+
+    // Starting position: both at 1 with empty bars.
+    for (var k = 0; k < counters.length; k++) { draw(counters[k], 0); }
+
+    function run() {
+      var began = null;
+      function frame(now) {
+        if (began === null) { began = now; }
+        var busy = false;
+        for (var c = 0; c < counters.length; c++) {
+          var progress = Math.min((now - began) / counters[c].time, 1);
+          draw(counters[c], progress);
+          if (progress < 1) { busy = true; }
+        }
+        if (busy) { requestAnimationFrame(frame); }
+      }
+      requestAnimationFrame(frame);
+
+      // Safety net: whatever happens, the finished numbers are in place once the time is up.
+      var longest = 0;
+      for (var m = 0; m < counters.length; m++) { longest = Math.max(longest, counters[m].time); }
+      setTimeout(function () {
+        for (var n = 0; n < counters.length; n++) { draw(counters[n], 1); }
+      }, longest + 400);
+    }
+
+    // Begin when the box is on screen, after a short pause so it has faded in.
+    var box = counters[0].number.closest('.compare') || counters[0].number;
+    var seen = new IntersectionObserver(function (entries) {
+      for (var e = 0; e < entries.length; e++) {
+        if (entries[e].isIntersecting) {
+          seen.disconnect();
+          setTimeout(run, 700);
+          return;
+        }
+      }
+    }, { threshold: 0.4 });
+    seen.observe(box);
+  }
+
+  function startAll() {
     startReveal();
+    startCounters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startAll);
+  } else {
+    startAll();
   }
 })();

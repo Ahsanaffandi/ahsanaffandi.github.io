@@ -204,6 +204,12 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-heig
 .project p { color: var(--ink-2); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .shots .frame { aspect-ratio: 4 / 3.3; position: relative; }
+.shots.single { grid-template-columns: 1fr; }
+.shots.single .frame { aspect-ratio: 5 / 3; }
+.shots .frame.wide { grid-column: 1 / -1; aspect-ratio: 1152 / 800; background: #fff; }
+.shots .frame.wide img { object-fit: contain; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom-hint { display: none; }
 .shots.tallwide { grid-template-columns: .62fr 1fr; }
 .shots.tallwide .frame { aspect-ratio: auto; height: 360px; }
 .badge { position: absolute; left: 12px; top: 12px; background: rgba(28, 32, 16, .86); color: #fff; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; }
@@ -306,8 +312,9 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-heig
 .bar-row .name { font-size: 15px; color: #d6d9c8; }
 .bar-row .val { font-family: var(--display); font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
 .bar-row.ai .val { color: var(--gold-light); }
+.bar-row .val { font-variant-numeric: tabular-nums; }
 .bar { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, .09); overflow: hidden; margin-top: 10px; }
-.bar i { display: block; height: 100%; border-radius: 999px; background: #969e7c; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: #b4b6b1; }
 .bar-row.ai .bar i { background: var(--accent); }
 .compare .foot { margin: 22px 0 0; font-size: 13.5px; color: #b0b59d; line-height: 1.5; }
 
@@ -521,6 +528,7 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-heig
   .meta span { font-size: 13px; padding: 6px 12px; }
   .project h3 { font-size: 23px; }
   .scan-text { font-size: 16px; }
+  .zoom-hint { display: inline; }
   .mini-flow { flex-direction: column; align-items: flex-start; gap: 4px; }
   .mini-flow i { rotate: 90deg; margin-left: 26px; }
   .compare { padding: 24px 22px; }
@@ -593,7 +601,6 @@ html[data-move="prev"]::view-transition-new(root) { animation-name: vt-in-left; 
    The heading, text and picture at the top rise into place one after another. */
 @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } }
 @keyframes fade-in { from { opacity: 0; } }
-@keyframes bar-grow { from { width: 0; } }
 
 .hero-grid > :first-child > * { animation: rise-in .85s cubic-bezier(.2, .65, .25, 1) backwards; }
 .hero-grid > :first-child > :nth-child(1) { animation-delay: .08s; }
@@ -602,7 +609,6 @@ html[data-move="prev"]::view-transition-new(root) { animation-name: vt-in-left; 
 .hero-grid > :first-child > :nth-child(4) { animation-delay: .36s; }
 .hero-grid > :first-child > :nth-child(n+5) { animation-delay: .46s; }
 .hero-grid > :last-child { animation: rise-in 1s cubic-bezier(.2, .65, .25, 1) .3s backwards; }
-.compare .bar i { animation: bar-grow 1.3s cubic-bezier(.2, .65, .25, 1) .9s backwards; }
 
 /* ---------- 3. sliding in while scrolling ----------
    Anything marked data-reveal in the pages waits out of place and slides in
@@ -627,7 +633,6 @@ html.js [data-reveal].in { opacity: 1; translate: 0 0; }
   ::view-transition-new(root),
   html[data-move]::view-transition-new(root) { animation-name: vt-fade-in; }
   .hero-grid > :first-child > *, .hero-grid > :last-child { animation-name: fade-in; }
-  .compare .bar i { animation: none; }
   html.js [data-reveal], html.js [data-reveal="left"], html.js [data-reveal="right"] { translate: 0 0; transition: opacity .6s ease; }
 }
 

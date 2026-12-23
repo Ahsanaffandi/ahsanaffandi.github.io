@@ -59,6 +59,7 @@ The colours are listed once, at the very top of `css/style.css`, under the note 
 
 - The speed and distance of every animation is set at the end of `css/style.css`, under the note `MOTION`. Times are in seconds, so `.9s` is 0.9 seconds.
 - In the pages, any tag that contains `data-reveal` slides into view while scrolling: from below by default, or from the side with `data-reveal="left"` or `data-reveal="right"`. Keep that word when you copy a block, or delete it from a tag to make that part stay still.
+- On the AI Automations page, the two numbers in the comparison box count up while their bars fill. In `ai-automations.html`, `data-count-seconds` sets how long each one takes and `data-count-to` sets the number it counts to.
 - To remove all animation, delete the `MOTION` part of `css/style.css` and the file `js/site.js`. The pages work the same without them.
 - Layout changes that apply only to phones are in `css/style.css` under the note `PHONES`.
 
